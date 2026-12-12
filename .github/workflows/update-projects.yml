@@ -1,0 +1,44 @@
+name: Update projects
+
+on:
+  schedule:
+    - cron: "17 9 * * *" # every day at 09:17 UTC
+  workflow_dispatch: # "Run workflow" button in the Actions tab
+  push:
+    branches: [main]
+    paths: [projects.json, scripts/update_projects.py]
+
+permissions:
+  contents: write # commit the new index.html
+  pages: write # ask GitHub Pages to publish it
+
+concurrency: update-projects
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Rebuild the project cards
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/update_projects.py
+
+      - name: Commit and publish when something changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- index.html; then
+            echo "Nothing new"
+            exit 0
+          fi
+          # nothing but index.html may be touched
+          test "$(git diff --name-only)" = "index.html"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update projects" -- index.html
+          git push
+          # Commits made with the workflow token do not start a Pages build by themselves
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"

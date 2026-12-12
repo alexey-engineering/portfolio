@@ -1,0 +1,82 @@
+{
+  "user": "alexey-engineering",
+  "categories": {
+    "health": "Health",
+    "society": "Society"
+  },
+  "hide": [
+    "alexey-engineering",
+    "portfolio"
+  ],
+  "projects": {
+    "postmarket-promises": {
+      "title": "Postmarket Promises",
+      "figure": "26%",
+      "type": "health",
+      "description": "26% of the unfinished studies that labs still owe the FDA after a drug’s approval are past their first deadline.",
+      "tags": [
+        "Python",
+        "SQL",
+        "SQLite",
+        "Excel"
+      ]
+    },
+    "device-recall-recurrence": {
+      "title": "Device Recall Recurrence",
+      "figure": "45%",
+      "type": "health",
+      "description": "45% of closed medical device recalls are followed by another within five years, for the same manufacturer and device type.",
+      "tags": [
+        "Python",
+        "SQLite",
+        "Kaplan-Meier",
+        "Cox"
+      ]
+    },
+    "dialysis-transplant-gap": {
+      "title": "Dialysis Transplant Gap",
+      "figure": "3.8×",
+      "type": "health",
+      "description": "Access to the US kidney transplant waitlist varies 3.8× between high and low dialysis centers, with chance removed.",
+      "tags": [
+        "Python",
+        "SQLite",
+        "Beta-binomial"
+      ]
+    },
+    "cardiometabolic-health-intelligence": {
+      "title": "Cardiometabolic Health Intelligence",
+      "figure": "15.8%",
+      "type": "health",
+      "description": "15.8% of US adults had diabetes in 2021–2023, in a survey-weighted analysis of CDC NHANES data.",
+      "tags": [
+        "Python",
+        "DuckDB",
+        "dbt",
+        "R"
+      ]
+    },
+    "American-Business-Lifecycle": {
+      "title": "American Business Lifecycle",
+      "figure": "+3.44M",
+      "type": "society",
+      "description": "US firms added a net 3.44M jobs in 2023. Census data shows which states, industries and firm ages drove it.",
+      "tags": [
+        "Python",
+        "SQL",
+        "DuckDB"
+      ]
+    },
+    "do-protests-work": {
+      "title": "Do Protests Work?",
+      "figure": "51%",
+      "type": "society",
+      "description": "51% of nonviolent campaigns fully succeeded, against 26% of violent ones, across 558 completed campaigns.",
+      "tags": [
+        "Python",
+        "NumPy",
+        "Logistic regression"
+      ]
+    }
+  }
+}
